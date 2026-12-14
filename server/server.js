@@ -9,7 +9,15 @@ const app = express();
 const PORT = Number(process.env.PORT || 3001);
 const JWT_SECRET = process.env.JWT_SECRET || "pocket-ledger-dev-secret";
 
-app.use(cors());
+app.use(
+  cors({
+    origin: true, // 允许所有来源（课程作业演示用；生产可收紧为前端域名）
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: false,
+  })
+);
+app.options("*", cors()); // 显式处理预检请求
 app.use(express.json());
 app.disable("x-powered-by");
 
